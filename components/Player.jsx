@@ -14,8 +14,8 @@ function sliderFill(percent) {
   return { background: `linear-gradient(to right, #8b91fb ${percent}%, rgba(255,255,255,0.12) ${percent}%)` };
 }
 
-/** @param {{ songs: { name: string, url: string }[], onPlaybackChange?: (playing: boolean) => void }} props */
-const Player = ({ songs, onPlaybackChange }) => {
+/** @param {{ songs: { name: string, url: string }[], onPlaybackChange?: (playing: boolean) => void, command?: { action: "play" | "pause" | "stop" | "next" | "prev", id: number } | null }} props */
+const Player = ({ songs, onPlaybackChange, command }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showLoading, setShowLoading] = useState(false);
@@ -115,6 +115,25 @@ const Player = ({ songs, onPlaybackChange }) => {
     setIsPlaying(false);
     setIsLoading(false);
   };
+
+  const controlsRef = useRef({});
+  controlsRef.current = {
+    play: playSong,
+    pause: pauseSong,
+    stop: () => {
+      pauseSong();
+      if (audioPlayerRef.current) audioPlayerRef.current.currentTime = 0;
+      setCurrentTime(0);
+    },
+    next: playNextSong,
+    prev: playPreviousSong,
+  };
+
+  useEffect(() => {
+    if (!command) return;
+    controlsRef.current[command.action]?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [command]);
 
   const hideVolume = () => {
     if (volumePanelRef.current?.contains(document.activeElement)) {

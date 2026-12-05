@@ -553,8 +553,10 @@ const slug = (p: Project) => SLUGS[p.name] ?? p.name.split(/[ /]/)[0].replace(/(
 const TERM_PROJECTS = [...FEATURED, ...EXTRA_PROJECTS].slice(0, 8);
 
 type TermEntry = { id: number; cmd: string; lines: string[]; project?: Project; jukebox?: boolean };
+type JukeboxAction = "play" | "pause" | "stop" | "next" | "prev";
 
 const TERM_COMMANDS = ["help", "ls", "cat", "jukebox", "clear"];
+const JUKEBOX_ACTIONS: JukeboxAction[] = ["play", "pause", "stop", "next", "prev"];
 
 function projectSlugsMatching(q: string): string[] {
   return TERM_PROJECTS.filter((p) => slug(p).startsWith(q) || p.name.toLowerCase().startsWith(q)).map(slug);
@@ -575,6 +577,14 @@ function completeInput(raw: string): string {
     const arg = raw.slice(3).toLowerCase();
     const matches = ["projects/", "bin/"].filter((c) => c.startsWith(arg));
     if (matches.length === 1) return `ls ${matches[0]}`;
+    return raw;
+  }
+  if (lower.startsWith("jukebox ") || lower.startsWith("./jukebox ")) {
+    const prefix = lower.startsWith("./") ? "./jukebox " : "jukebox ";
+    const arg = lower.slice(prefix.length);
+    const matches = JUKEBOX_ACTIONS.filter((c) => c.startsWith(arg));
+    if (matches.length === 1) return `${prefix}${matches[0]}`;
+    if (matches.length > 1) return `${prefix}${commonPrefix(matches)}`;
     return raw;
   }
   if (lower.startsWith("./")) {
@@ -599,9 +609,11 @@ function commonPrefix(items: string[]): string {
 function Terminal({
   onOpen,
   songNames,
+  onJukeboxCommand,
 }: {
   onOpen: (p: Project) => void;
   songNames: string[];
+  onJukeboxCommand: (action: JukeboxAction) => void;
 }) {
   const [open, setOpen] = useState<Project | null>(null);
   const [typed, setTyped] = useState(0);
@@ -638,15 +650,27 @@ function Terminal({
       setOpen(null);
       return;
     }
-    if (lower === "jukebox" || lower === "./jukebox") {
-      const list = songNames.map((n, i) => `${String(i + 1).padStart(2, "0")}. ${n.replace(/\.mp3$/i, "").replace(/_/g, " ")}`);
-      setEntries((e) => [...e, { id: Date.now(), cmd, lines: list, jukebox: true }]);
+    const jukeboxMatch = lower.match(/^(?:\.\/)?jukebox(?:\s+(play|pause|stop|next|prev|list))?$/);
+    if (jukeboxMatch) {
+      const action = jukeboxMatch[1];
+      if (!action || action === "list") {
+        const list = songNames.map((n, i) => `${String(i + 1).padStart(2, "0")}. ${n.replace(/\.mp3$/i, "").replace(/_/g, " ")}`);
+        setEntries((e) => [...e, { id: Date.now(), cmd, lines: list, jukebox: true }]);
+      } else {
+        onJukeboxCommand(action as JukeboxAction);
+        const line =
+          action === "play" ? "playing music" :
+          action === "pause" ? "paused music" :
+          action === "stop" ? "stopped music" :
+          action === "next" ? "next track" : "previous track";
+        setEntries((e) => [...e, { id: Date.now(), cmd, lines: [line], jukebox: true }]);
+      }
       return;
     }
     if (lower === "help") {
       setEntries((e) => [
         ...e,
-        { id: Date.now(), cmd, lines: ["commands: help, ls, cat <project>/README, jukebox, clear"] },
+        { id: Date.now(), cmd, lines: ["commands: help, ls, cat <project>/README, jukebox [play|pause|stop|next|prev], clear"] },
       ]);
       return;
     }
@@ -828,6 +852,9 @@ function BioLink({ href, icon, children }: { href: string; icon: string; childre
 
 const Home = ({ songs, repos }: Props) => {
   const [selected, setSelected] = useState<Project | null>(null);
+  const [jukeboxCommand, setJukeboxCommand] = useState<{ action: JukeboxAction; id: number } | null>(null);
+  const sendJukeboxCommand = (action: JukeboxAction) =>
+    setJukeboxCommand((prev) => ({ action, id: (prev?.id ?? 0) + 1 }));
   const featured = FEATURED.slice(0, 2);
   const rest = FEATURED.slice(2);
 
@@ -954,7 +981,7 @@ const Home = ({ songs, repos }: Props) => {
             </div>
             </div>
             <div className="reveal">
-              <Terminal onOpen={setSelected} songNames={songs.map((s) => s.name)} />
+              <Terminal onOpen={setSelected} songNames={songs.map((s) => s.name)} onJukeboxCommand={sendJukeboxCommand} />
             </div>
           </section>
 
@@ -1128,7 +1155,7 @@ const Home = ({ songs, repos }: Props) => {
         </footer>
       </div>
 
-      <FloatingPlayer songs={songs} />
+      <FloatingPlayer songs={songs} command={jukeboxCommand} />
 
       {selected && <ProjectModal p={selected} onClose={() => setSelected(null)} />}
     </div>

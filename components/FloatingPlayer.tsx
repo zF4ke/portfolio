@@ -3,7 +3,13 @@ import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import Player from "./Player";
 import styles from "./FloatingPlayer.module.css";
 
-export default function FloatingPlayer({ songs }: { songs: { name: string; url: string }[] }) {
+export default function FloatingPlayer({
+  songs,
+  command,
+}: {
+  songs: { name: string; url: string }[];
+  command?: { action: "play" | "pause" | "stop" | "next" | "prev"; id: number } | null;
+}) {
   const [minimized, setMinimized] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const [animating, setAnimating] = useState(false);
@@ -65,6 +71,12 @@ export default function FloatingPlayer({ songs }: { songs: { name: string; url: 
     }, 700);
   }
 
+  useEffect(() => {
+    if (!command) return;
+    if (command.action === "play" || command.action === "next" || command.action === "prev") setCompact(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [command]);
+
   return (
     <div className={styles.dock} data-minimized={minimized} data-animating={animating} data-ready={panelHeight !== undefined} style={{ "--player-height": panelHeight ? `${panelHeight}px` : "auto" } as CSSProperties}
       onPointerEnter={() => { pointerInsideRef.current = true; window.clearTimeout(closeTimerRef.current); }}
@@ -79,7 +91,7 @@ export default function FloatingPlayer({ songs }: { songs: { name: string; url: 
         panelRef.current = node;
         if (node) node.inert = minimized;
       }} id={panelId} className={styles.panel} aria-hidden={minimized}>
-        <Player songs={songs} onPlaybackChange={setIsPlaying} />
+        <Player songs={songs} onPlaybackChange={setIsPlaying} command={command} />
       </div>
       <button ref={launcherRef} type="button" className={styles.launcher} data-playing={isPlaying} onClick={() => setCompact(false)} aria-label="Open music player" title={isPlaying ? "Open music player (playing)" : "Open music player"} aria-controls={panelId} aria-expanded={!minimized} aria-hidden={!minimized} tabIndex={minimized ? 0 : -1}>
         <span className={styles.waveform} aria-hidden="true">
