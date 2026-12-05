@@ -907,7 +907,7 @@ const Home = ({ songs, repos }: Props) => {
           <section id="contact" className="contact-aura relative isolate mx-auto max-w-5xl pt-12 pb-24 text-center sm:pb-32">
             <h2 className="reveal text-4xl font-700 tracking-tight text-white sm:text-5xl">Say hi 👋</h2>
             <p className="reveal mx-auto mt-5 max-w-md text-lg text-zinc-400">
-              Whether it's a job, a freelance project, or just a good puzzle, send me a message.
+              Whether it&apos;s a job, a freelance project, or just a good puzzle, send me a message.
             </p>
             <div className="reveal mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
