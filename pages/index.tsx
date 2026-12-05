@@ -725,7 +725,7 @@ function Terminal({
             <button
               type="button"
               onClick={() => runCommand("jukebox")}
-              className="rounded px-1.5 text-emerald-400 transition-colors hover:bg-emerald-500/15 hover:text-emerald-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-emerald-400"
+              className="rounded px-1.5 text-blue-400 transition-colors hover:bg-blue-500/15 hover:text-blue-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-blue-400"
             >
               jukebox*
             </button>
@@ -752,7 +752,7 @@ function Terminal({
           <div key={entry.id}>
             <p className="text-zinc-300">{prompt} {entry.cmd}</p>
             {entry.lines.map((line, idx) => (
-              <p key={idx} className={entry.jukebox ? "text-emerald-300" : "text-zinc-400"}>
+              <p key={idx} className={entry.jukebox ? "text-blue-300" : "text-zinc-400"}>
                 {line}
               </p>
             ))}
