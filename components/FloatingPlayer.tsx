@@ -47,13 +47,14 @@ export default function FloatingPlayer({
     };
   }, []);
 
-  function setCompact(compact: boolean) {
+  function setCompact(compact: boolean, manageFocus = true) {
     window.clearTimeout(closeTimerRef.current);
     window.clearTimeout(animationTimerRef.current);
     const restoreFocus = panelRef.current?.contains(document.activeElement);
     setAnimating(true);
     setMinimized(compact);
     animationTimerRef.current = window.setTimeout(() => setAnimating(false), 480);
+    if (!manageFocus) return;
     window.requestAnimationFrame(() => {
       if (compact && restoreFocus && launcherRef.current?.getAttribute("aria-hidden") === "false") {
         launcherRef.current.focus({ preventScroll: true });
@@ -73,7 +74,7 @@ export default function FloatingPlayer({
 
   useEffect(() => {
     if (!command) return;
-    if (command.action === "play" || command.action === "next" || command.action === "prev") setCompact(false);
+    if (command.action === "play" || command.action === "next" || command.action === "prev") setCompact(false, false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [command]);
 
