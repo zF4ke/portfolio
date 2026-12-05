@@ -556,20 +556,24 @@ type TermEntry = { id: number; cmd: string; lines: string[]; project?: Project; 
 
 const TERM_COMMANDS = ["help", "ls", "cat", "jukebox", "clear"];
 
+function projectSlugsMatching(q: string): string[] {
+  return TERM_PROJECTS.filter((p) => slug(p).startsWith(q) || p.name.toLowerCase().startsWith(q)).map(slug);
+}
+
 function completeInput(raw: string): string {
   const lower = raw.toLowerCase();
-  const slugs = TERM_PROJECTS.map(slug);
   if (lower.startsWith("cat ")) {
-    const arg = raw.slice(4);
-    const candidates = ["now.txt", ...slugs.map((s) => `${s}/README`)];
-    const matches = candidates.filter((c) => c.toLowerCase().startsWith(arg.toLowerCase()));
+    const arg = raw.slice(4).toLowerCase();
+    const candidates = ["now.txt", ...TERM_PROJECTS.map((p) => `${slug(p)}/README`)];
+    const byName = TERM_PROJECTS.filter((p) => p.name.toLowerCase().startsWith(arg)).map((p) => `${slug(p)}/README`);
+    const matches = Array.from(new Set([...candidates.filter((c) => c.toLowerCase().startsWith(arg)), ...byName]));
     if (matches.length === 1) return `cat ${matches[0]}`;
     if (matches.length > 1) return `cat ${commonPrefix(matches)}`;
     return raw;
   }
   if (lower.startsWith("ls ")) {
-    const arg = raw.slice(3);
-    const matches = ["projects/", "bin/"].filter((c) => c.startsWith(arg.toLowerCase()));
+    const arg = raw.slice(3).toLowerCase();
+    const matches = ["projects/", "bin/"].filter((c) => c.startsWith(arg));
     if (matches.length === 1) return `ls ${matches[0]}`;
     return raw;
   }
@@ -577,7 +581,7 @@ function completeInput(raw: string): string {
     return "./jukebox".startsWith(lower) ? "./jukebox" : raw;
   }
   if (!raw.includes(" ")) {
-    const matches = [...TERM_COMMANDS, ...slugs].filter((c) => c.startsWith(lower));
+    const matches = Array.from(new Set([...TERM_COMMANDS, ...projectSlugsMatching(lower)])).filter((c) => c.startsWith(lower));
     if (matches.length === 1) return matches[0];
     if (matches.length > 1) return commonPrefix(matches);
   }
@@ -594,14 +598,10 @@ function commonPrefix(items: string[]): string {
 
 function Terminal({
   onOpen,
-  onUnlockJukebox,
-  jukeboxUnlocked,
-  songCount,
+  songNames,
 }: {
   onOpen: (p: Project) => void;
-  onUnlockJukebox: () => void;
-  jukeboxUnlocked: boolean;
-  songCount: number;
+  songNames: string[];
 }) {
   const [open, setOpen] = useState<Project | null>(null);
   const [typed, setTyped] = useState(0);
@@ -639,11 +639,8 @@ function Terminal({
       return;
     }
     if (lower === "jukebox" || lower === "./jukebox") {
-      onUnlockJukebox();
-      setEntries((e) => [
-        ...e,
-        { id: Date.now(), cmd, lines: [`unlocked jukebox (${songCount} tracks) · player active`], jukebox: true },
-      ]);
+      const list = songNames.map((n, i) => `${String(i + 1).padStart(2, "0")}. ${n.replace(/\.mp3$/i, "").replace(/_/g, " ")}`);
+      setEntries((e) => [...e, { id: Date.now(), cmd, lines: list, jukebox: true }]);
       return;
     }
     if (lower === "help") {
@@ -668,9 +665,10 @@ function Terminal({
       setEntries((e) => [...e, { id: Date.now(), cmd, lines: NOW.map(([k, v]) => `${k}: ${v}`) }]);
       return;
     }
-    const target = lower.startsWith("cat ") ? lower.slice(4).trim() : lower;
-    const targetSlug = target.replace(/\/readme$/i, "").replace(/\/$/, "");
-    const match = TERM_PROJECTS.find((p) => slug(p).toLowerCase() === targetSlug);
+    const target = (lower.startsWith("cat ") ? lower.slice(4).trim() : lower).replace(/\/readme$/i, "").replace(/\/$/, "");
+    const byName = TERM_PROJECTS.filter((p) => p.name.toLowerCase().startsWith(target));
+    const match =
+      TERM_PROJECTS.find((p) => slug(p).toLowerCase() === target) ?? (byName.length === 1 ? byName[0] : undefined);
     if (match) {
       setOpen(match);
       return;
@@ -727,10 +725,7 @@ function Terminal({
             <button
               type="button"
               onClick={() => runCommand("jukebox")}
-              aria-pressed={jukeboxUnlocked}
-              className={`rounded px-1.5 transition-colors hover:bg-emerald-500/15 hover:text-emerald-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-emerald-400 ${
-                jukeboxUnlocked ? "bg-emerald-500/20 text-emerald-300" : "text-emerald-400"
-              }`}
+              className="rounded px-1.5 text-emerald-400 transition-colors hover:bg-emerald-500/15 hover:text-emerald-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-emerald-400"
             >
               jukebox*
             </button>
@@ -779,6 +774,12 @@ function Terminal({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
+              if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") {
+                e.preventDefault();
+                setEntries([]);
+                setOpen(null);
+                return;
+              }
               if (e.key === "Tab") {
                 e.preventDefault();
                 setInput((cur) => completeInput(cur));
@@ -827,12 +828,6 @@ function BioLink({ href, icon, children }: { href: string; icon: string; childre
 
 const Home = ({ songs, repos }: Props) => {
   const [selected, setSelected] = useState<Project | null>(null);
-  const [jukeboxUnlocked, setJukeboxUnlocked] = useState(false);
-  const [jukeboxOpenTick, setJukeboxOpenTick] = useState(0);
-  const unlockJukebox = () => {
-    setJukeboxUnlocked(true);
-    setJukeboxOpenTick((n) => n + 1);
-  };
   const featured = FEATURED.slice(0, 2);
   const rest = FEATURED.slice(2);
 
@@ -959,12 +954,7 @@ const Home = ({ songs, repos }: Props) => {
             </div>
             </div>
             <div className="reveal">
-              <Terminal
-                onOpen={setSelected}
-                onUnlockJukebox={unlockJukebox}
-                jukeboxUnlocked={jukeboxUnlocked}
-                songCount={songs.length}
-              />
+              <Terminal onOpen={setSelected} songNames={songs.map((s) => s.name)} />
             </div>
           </section>
 
@@ -1138,7 +1128,7 @@ const Home = ({ songs, repos }: Props) => {
         </footer>
       </div>
 
-      {jukeboxUnlocked && <FloatingPlayer songs={songs} openTrigger={jukeboxOpenTick} />}
+      <FloatingPlayer songs={songs} />
 
       {selected && <ProjectModal p={selected} onClose={() => setSelected(null)} />}
     </div>
