@@ -746,7 +746,11 @@ const Home = ({ songs, repos }: Props) => {
                 and help people make smarter decisions.
               </p>
               <p className="text-[16px]">
-                Master&apos;s in Computer Science and Engineering at IST. Software at{" "}
+                Master&apos;s in Computer Science and Engineering at{" "}
+                <BioLink href="https://tecnico.ulisboa.pt" icon="/images/link-icons/ist.png">
+                  IST
+                </BioLink>
+                . Software at{" "}
                 <BioLink href="https://aerotec.pt/atlas" icon="/images/link-icons/aerotec.png">
                   AeroTec ATLAS
                 </BioLink>
