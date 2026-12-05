@@ -552,12 +552,67 @@ const SLUGS: Record<string, string> = { "Pixel Party Spots": "spots", "Buckshot 
 const slug = (p: Project) => SLUGS[p.name] ?? p.name.split(/[ /]/)[0].replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
 const TERM_PROJECTS = [...FEATURED, ...EXTRA_PROJECTS].slice(0, 8);
 
-function Terminal({ onOpen }: { onOpen: (p: Project) => void }) {
+type TermEntry = { id: number; cmd: string; lines: string[]; project?: Project; jukebox?: boolean };
+
+const TERM_COMMANDS = ["help", "ls", "cat", "jukebox", "clear"];
+
+function completeInput(raw: string): string {
+  const lower = raw.toLowerCase();
+  const slugs = TERM_PROJECTS.map(slug);
+  if (lower.startsWith("cat ")) {
+    const arg = raw.slice(4);
+    const candidates = ["now.txt", ...slugs.map((s) => `${s}/README`)];
+    const matches = candidates.filter((c) => c.toLowerCase().startsWith(arg.toLowerCase()));
+    if (matches.length === 1) return `cat ${matches[0]}`;
+    if (matches.length > 1) return `cat ${commonPrefix(matches)}`;
+    return raw;
+  }
+  if (lower.startsWith("ls ")) {
+    const arg = raw.slice(3);
+    const matches = ["projects/", "bin/"].filter((c) => c.startsWith(arg.toLowerCase()));
+    if (matches.length === 1) return `ls ${matches[0]}`;
+    return raw;
+  }
+  if (lower.startsWith("./")) {
+    return "./jukebox".startsWith(lower) ? "./jukebox" : raw;
+  }
+  if (!raw.includes(" ")) {
+    const matches = [...TERM_COMMANDS, ...slugs].filter((c) => c.startsWith(lower));
+    if (matches.length === 1) return matches[0];
+    if (matches.length > 1) return commonPrefix(matches);
+  }
+  return raw;
+}
+
+function commonPrefix(items: string[]): string {
+  let prefix = items[0] ?? "";
+  for (const item of items.slice(1)) {
+    while (!item.toLowerCase().startsWith(prefix.toLowerCase())) prefix = prefix.slice(0, -1);
+  }
+  return prefix;
+}
+
+function Terminal({
+  onOpen,
+  onUnlockJukebox,
+  jukeboxUnlocked,
+  songCount,
+}: {
+  onOpen: (p: Project) => void;
+  onUnlockJukebox: () => void;
+  jukeboxUnlocked: boolean;
+  songCount: number;
+}) {
   const [open, setOpen] = useState<Project | null>(null);
   const [typed, setTyped] = useState(0);
+  const [input, setInput] = useState("");
+  const [entries, setEntries] = useState<TermEntry[]>([]);
+  const [history, setHistory] = useState<string[]>([]);
+  const [histIdx, setHistIdx] = useState(-1);
   const text = open ? SHORT[open.name] ?? open.blurb : "";
 
   const body = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -569,13 +624,71 @@ function Terminal({ onOpen }: { onOpen: (p: Project) => void }) {
 
   useEffect(() => {
     body.current?.scrollTo({ top: body.current.scrollHeight });
-  }, [open, typed]);
+  }, [open, typed, entries]);
+
+  function runCommand(rawCmd: string) {
+    const cmd = rawCmd.trim();
+    if (!cmd) return;
+    setHistory((h) => [cmd, ...h]);
+    setHistIdx(-1);
+    const lower = cmd.toLowerCase();
+
+    if (lower === "clear") {
+      setEntries([]);
+      setOpen(null);
+      return;
+    }
+    if (lower === "jukebox" || lower === "./jukebox") {
+      onUnlockJukebox();
+      setEntries((e) => [
+        ...e,
+        { id: Date.now(), cmd, lines: [`unlocked jukebox (${songCount} tracks) · player active`], jukebox: true },
+      ]);
+      return;
+    }
+    if (lower === "help") {
+      setEntries((e) => [
+        ...e,
+        { id: Date.now(), cmd, lines: ["commands: help, ls, cat <project>/README, jukebox, clear"] },
+      ]);
+      return;
+    }
+    if (lower === "ls" || lower === "ls projects" || lower === "ls projects/") {
+      setEntries((e) => [
+        ...e,
+        { id: Date.now(), cmd, lines: [...TERM_PROJECTS.map((p) => `${slug(p)}/`), "jukebox*"].join("  ").split("\n") },
+      ]);
+      return;
+    }
+    if (lower === "ls bin" || lower === "ls bin/") {
+      setEntries((e) => [...e, { id: Date.now(), cmd, lines: ["jukebox*"] }]);
+      return;
+    }
+    if (lower === "cat now.txt") {
+      setEntries((e) => [...e, { id: Date.now(), cmd, lines: NOW.map(([k, v]) => `${k}: ${v}`) }]);
+      return;
+    }
+    const target = lower.startsWith("cat ") ? lower.slice(4).trim() : lower;
+    const targetSlug = target.replace(/\/readme$/i, "").replace(/\/$/, "");
+    const match = TERM_PROJECTS.find((p) => slug(p).toLowerCase() === targetSlug);
+    if (match) {
+      setOpen(match);
+      return;
+    }
+    setEntries((e) => [...e, { id: Date.now(), cmd, lines: [`command not found: ${cmd} (try help)`] }]);
+  }
 
   let t = 150;
   const d = (step: number) => ({ animationDelay: `${(t += step)}ms` });
   const prompt = <span className="text-accent-400">$</span>;
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-black/40">
+    <div
+      className="overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-black/40"
+      onClick={(e) => {
+        if ((e.target as HTMLElement).closest("button, a, input")) return;
+        inputRef.current?.focus();
+      }}
+    >
       <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
         <div className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
@@ -611,32 +724,84 @@ function Terminal({ onOpen }: { onOpen: (p: Project) => void }) {
                 {slug(p)}/
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => runCommand("jukebox")}
+              aria-pressed={jukeboxUnlocked}
+              className={`rounded px-1.5 transition-colors hover:bg-emerald-500/15 hover:text-emerald-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-emerald-400 ${
+                jukeboxUnlocked ? "bg-emerald-500/20 text-emerald-300" : "text-emerald-400"
+              }`}
+            >
+              jukebox*
+            </button>
           </div>
         </div>
-        <div>
-          {open ? (
-            <>
-              <p className="text-zinc-300">{prompt} cat {slug(open)}/README</p>
-              <p className="text-zinc-200">
-                {text.slice(0, typed)}
-                {typed < text.length && <span className="cursor">_</span>}
-              </p>
-              {typed >= text.length && (
-                <p className="mt-1 flex flex-wrap gap-x-3 text-zinc-500">
-                  <span>{open.tech.slice(0, 4).join(", ")}</span>
-                  <button type="button" onClick={() => onOpen(open)} className="text-accent-300 transition-colors hover:text-accent-200">
-                    open ↗
-                  </button>
-                </p>
-              )}
-            </>
-          ) : (
-            <p className="term-line text-zinc-300" style={d(250)}>
-              {prompt} <span className="cursor">_</span>
-              <span className="ml-3 text-zinc-600"># click a folder</span>
+        {open && (
+          <div>
+            <p className="text-zinc-300">{prompt} cat {slug(open)}/README</p>
+            <p className="text-zinc-200">
+              {text.slice(0, typed)}
+              {typed < text.length && <span className="cursor">_</span>}
             </p>
-          )}
-        </div>
+            {typed >= text.length && (
+              <p className="mt-1 flex flex-wrap gap-x-3 text-zinc-500">
+                <span>{open.tech.slice(0, 4).join(", ")}</span>
+                <button type="button" onClick={() => onOpen(open)} className="text-accent-300 transition-colors hover:text-accent-200">
+                  open ↗
+                </button>
+              </p>
+            )}
+          </div>
+        )}
+        {entries.map((entry) => (
+          <div key={entry.id}>
+            <p className="text-zinc-300">{prompt} {entry.cmd}</p>
+            {entry.lines.map((line, idx) => (
+              <p key={idx} className={entry.jukebox ? "text-emerald-300" : "text-zinc-400"}>
+                {line}
+              </p>
+            ))}
+          </div>
+        ))}
+        <form
+          className="flex items-center gap-2 text-zinc-300"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const val = input;
+            setInput("");
+            runCommand(val);
+          }}
+        >
+          {prompt}
+          <input
+            ref={inputRef}
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Tab") {
+                e.preventDefault();
+                setInput((cur) => completeInput(cur));
+              } else if (e.key === "ArrowUp") {
+                e.preventDefault();
+                if (history.length === 0) return;
+                const next = Math.min(histIdx + 1, history.length - 1);
+                setHistIdx(next);
+                setInput(history[next]);
+              } else if (e.key === "ArrowDown") {
+                e.preventDefault();
+                const next = histIdx - 1;
+                setHistIdx(next);
+                setInput(next < 0 ? "" : history[next]);
+              }
+            }}
+            placeholder="type a command (tab to complete)"
+            aria-label="Terminal command input"
+            spellCheck={false}
+            autoComplete="off"
+            className="min-w-0 flex-1 bg-transparent text-zinc-200 placeholder:text-zinc-600 focus:outline-none"
+          />
+        </form>
       </div>
     </div>
   );
@@ -662,6 +827,12 @@ function BioLink({ href, icon, children }: { href: string; icon: string; childre
 
 const Home = ({ songs, repos }: Props) => {
   const [selected, setSelected] = useState<Project | null>(null);
+  const [jukeboxUnlocked, setJukeboxUnlocked] = useState(false);
+  const [jukeboxOpenTick, setJukeboxOpenTick] = useState(0);
+  const unlockJukebox = () => {
+    setJukeboxUnlocked(true);
+    setJukeboxOpenTick((n) => n + 1);
+  };
   const featured = FEATURED.slice(0, 2);
   const rest = FEATURED.slice(2);
 
@@ -788,7 +959,12 @@ const Home = ({ songs, repos }: Props) => {
             </div>
             </div>
             <div className="reveal">
-              <Terminal onOpen={setSelected} />
+              <Terminal
+                onOpen={setSelected}
+                onUnlockJukebox={unlockJukebox}
+                jukeboxUnlocked={jukeboxUnlocked}
+                songCount={songs.length}
+              />
             </div>
           </section>
 
@@ -962,7 +1138,7 @@ const Home = ({ songs, repos }: Props) => {
         </footer>
       </div>
 
-      <FloatingPlayer songs={songs} />
+      {jukeboxUnlocked && <FloatingPlayer songs={songs} openTrigger={jukeboxOpenTick} />}
 
       {selected && <ProjectModal p={selected} onClose={() => setSelected(null)} />}
     </div>

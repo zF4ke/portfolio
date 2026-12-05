@@ -3,8 +3,8 @@ import { type CSSProperties, useEffect, useId, useRef, useState } from "react";
 import Player from "./Player";
 import styles from "./FloatingPlayer.module.css";
 
-export default function FloatingPlayer({ songs }: { songs: { name: string; url: string }[] }) {
-  const [minimized, setMinimized] = useState(true);
+export default function FloatingPlayer({ songs, openTrigger = 0 }: { songs: { name: string; url: string }[]; openTrigger?: number }) {
+  const [minimized, setMinimized] = useState(openTrigger === 0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [animating, setAnimating] = useState(false);
   const [panelHeight, setPanelHeight] = useState<number>();
@@ -65,8 +65,13 @@ export default function FloatingPlayer({ songs }: { songs: { name: string; url: 
     }, 700);
   }
 
+  useEffect(() => {
+    if (openTrigger > 0) setCompact(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openTrigger]);
+
   return (
-    <div className={`${styles.dock} hidden md:block`} data-minimized={minimized} data-animating={animating} data-ready={panelHeight !== undefined} style={{ "--player-height": panelHeight ? `${panelHeight}px` : "auto" } as CSSProperties}
+    <div className={styles.dock} data-minimized={minimized} data-animating={animating} data-ready={panelHeight !== undefined} style={{ "--player-height": panelHeight ? `${panelHeight}px` : "auto" } as CSSProperties}
       onPointerEnter={() => { pointerInsideRef.current = true; window.clearTimeout(closeTimerRef.current); }}
       onPointerLeave={() => { pointerInsideRef.current = false; if (!minimized) scheduleClose(); }}
       onPointerDownCapture={() => { keyboardRef.current = false; }}
