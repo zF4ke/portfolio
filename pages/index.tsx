@@ -852,7 +852,7 @@ const Home = ({ songs, repos }: Props) => {
                     </div>
                     <a href={e.url} target="_blank" rel="noreferrer" className={`group block ${last ? "" : "pb-10"}`}>
                       <div className="flex flex-wrap items-baseline gap-x-3 pt-1.5">
-                        <span className="font-600 text-white transition-colors group-hover:text-accent-200">{e.org}</span>
+                        <span className="ulink ulink-group font-600 text-white transition-colors group-hover:text-accent-200">{e.org}</span>
                         <span className="text-sm text-accent-300">{e.role}</span>
                         <span className="font-jetbrains text-xs text-zinc-500 md:hidden">{e.period}</span>
                       </div>

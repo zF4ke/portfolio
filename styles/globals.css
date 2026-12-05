@@ -51,7 +51,8 @@ button:focus-visible {
   background-repeat: no-repeat;
   transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 160ms ease;
 }
-.ulink:hover {
+.ulink:hover,
+.group:hover .ulink-group {
   background-size: 100% 1px;
 }
 
