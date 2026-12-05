@@ -1,10 +1,10 @@
 import { GetStaticProps } from "next";
 import Head from "next/head";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 
 import FloatingPlayer from "../components/FloatingPlayer";
-import ProjectsDisclosure from "../components/ProjectsDisclosure";
 import Emoji from "../components/Emoji";
+import ProjectsDisclosure from "../components/ProjectsDisclosure";
 import songs from "../public/musics/songs.json";
 
 import { VscGithub } from "react-icons/vsc";
@@ -18,7 +18,7 @@ import {
 } from "react-icons/fa6";
 import { SiDiscord } from "react-icons/si";
 import { RiInstagramLine } from "react-icons/ri";
-import { HiOutlineMail } from "react-icons/hi";
+import { HiOutlineEnvelope, HiOutlineArrowDownTray, HiArrowUpRight } from "react-icons/hi2";
 
 export const getStaticProps: GetStaticProps = async () => {
   let repos: any[] = [];
@@ -84,8 +84,7 @@ const FEATURED: Project[] = [
     live: "https://zf4ke.github.io/sophia",
     liveLabel: "Website & docs",
     code: "https://github.com/zF4ke/sophia",
-  },
-  {
+  },  {
     name: "ModernBazaar",
     icon: "/images/project-icons/modernbazaar.svg",
     umbrella: "Web",
@@ -95,8 +94,7 @@ const FEATURED: Project[] = [
     tech: ["Spring Boot", "Next.js", "PostgreSQL", "Grafana", "Docker"],
     img: "/images/projects/modern-bazaar.png",
     code: "https://github.com/zF4ke/ModernBazaar",
-  },
-  {
+  },  {
     name: "ATLAS Onboard Video & SLAM",
     icon: "/images/link-icons/aerotec.png",
     umbrella: "Robotics",
@@ -106,8 +104,7 @@ const FEATURED: Project[] = [
     tech: ["Python", "GStreamer", "ORB-SLAM3", "TensorRT", "MAVLink"],
     img: "/images/projects/atlas-swai.png",
     isPrivate: true,
-  },
-  {
+  },  {
     name: "Timebox",
     icon: "/images/project-icons/timebox.png",
     umbrella: "AI",
@@ -118,20 +115,17 @@ const FEATURED: Project[] = [
     img: "/images/projects/timebox.png",
     live: "https://zf4ke.github.io/timebox",
     code: "https://github.com/zF4ke/timebox",
-  },
-  {
-    name: "Book2English",
-    icon: "/images/project-icons/book2english.svg",
-    umbrella: "AI",
-    tag: "AI tool",
+  },  {
+    name: "Pixel Party Spots",
+    icon: "/images/project-icons/spots.svg",
+    umbrella: "Games",
+    tag: "Solver",
     blurb:
-      "A PDF reader that translates text into English or Portuguese and fits it back into the original page layout, preserving illustrations and columns. PDF rendering and translation caching happen in the browser; translation uses OpenRouter with your own API key.",
-    tech: ["Next.js", "TypeScript", "pdf.js", "OpenRouter"],
-    img: "/images/projects/book2english.png",
-    live: "https://book2english.zf4ke.me",
-    code: "https://github.com/zF4ke/Book2English",
-  },
-  {
+      "An interactive map of every Pixel Party floor that marks the spots reaching the most colors for each round speed. It runs the same distance-transform solver as my practice server, so the numbers match in game. You can select an area to search, pin spots, show a heatmap of reachable colors, and download a high-resolution image.",
+    tech: ["TypeScript", "React", "Vite", "Canvas"],
+    img: "/images/projects/spots.png",
+    live: "https://spots.zf4ke.me",
+  },  {
     name: "Buckshot Roulette Solver",
     icon: "/images/project-icons/buckshot.png",
     umbrella: "Games",
@@ -142,8 +136,18 @@ const FEATURED: Project[] = [
     img: "/images/projects/buckshot.png",
     download: "https://github.com/zF4ke/Buckshot-Roulette-Solver/releases",
     code: "https://github.com/zF4ke/Buckshot-Roulette-Solver",
-  },
-  {
+  },  {
+    name: "Book2English",
+    icon: "/images/project-icons/book2english.svg",
+    umbrella: "AI",
+    tag: "AI tool",
+    blurb:
+      "A PDF reader that translates text into English or Portuguese and fits it back into the original page layout, preserving illustrations and columns. PDF rendering and translation caching happen in the browser; translation uses OpenRouter with your own API key.",
+    tech: ["Next.js", "TypeScript", "pdf.js", "OpenRouter"],
+    img: "/images/projects/book2english.png",
+    live: "https://book2english.zf4ke.me",
+    code: "https://github.com/zF4ke/Book2English",
+  },  {
     name: "Traveller",
     icon: "/images/project-icons/traveller.png",
     umbrella: "Games",
@@ -153,6 +157,13 @@ const FEATURED: Project[] = [
     tech: ["TS monorepo", "MongoDB", "discord.js", "Next.js"],
     isPrivate: true,
   },
+
+
+
+
+
+
+
 ];
 
 const EXTRA_PROJECTS: Project[] = [
@@ -167,8 +178,7 @@ const EXTRA_PROJECTS: Project[] = [
     img: "/images/projects/poeta.png",
     live: "https://poeta.zf4ke.me",
     code: "https://github.com/zF4ke/poeta",
-  },
-  {
+  },  {
     name: "PalmaSat / MoVe",
     icon: "/images/project-icons/cansat.svg",
     umbrella: "Robotics",
@@ -177,8 +187,7 @@ const EXTRA_PROJECTS: Project[] = [
       "Python flight software for MoVe, our entry in the 9th edition of CanSat Portugal. Handles sensor readings, camera capture, onboard commands, and radio telemetry for a can-sized satellite.",
     tech: ["Python", "Sensors", "Radio telemetry"],
     code: "https://github.com/zF4ke/cansat-palmasat",
-  },
-  {
+  },  {
     name: "Neuroevolution Flappy Bird",
     icon: "/images/project-icons/neuroevolution.svg",
     umbrella: "AI",
@@ -187,8 +196,7 @@ const EXTRA_PROJECTS: Project[] = [
       "A JavaScript Flappy Bird simulation where a genetic algorithm evolves neural-network controllers. Each generation uses survival scores to select and mutate networks for the next population.",
     tech: ["JavaScript", "Neural networks", "Genetic algorithms"],
     code: "https://github.com/zF4ke/neuroevolution-flappy-bird",
-  },
-  {
+  },  {
     name: "2D game tutorial",
     icon: "/images/project-icons/jogo2d.svg",
     umbrella: "Games",
@@ -200,6 +208,9 @@ const EXTRA_PROJECTS: Project[] = [
     liveLabel: "YouTube",
     code: "https://github.com/zF4ke/jogo2d-javascript",
   },
+
+
+
 ];
 
 const EXPERIENCE = [
@@ -242,7 +253,7 @@ const SKILLS = [
     ],
   },
   {
-    label: "AI & computer vision",
+    label: "AI & vision",
     items: [
       { name: "Python", icon: `${DEV}/python/python-original.svg` },
       { name: "PyTorch", icon: `${DEV}/pytorch/pytorch-original.svg` },
@@ -285,25 +296,55 @@ const SOCIALS = [
   { name: "Instagram", url: "https://instagram.com/zf4ked/", Icon: RiInstagramLine },
 ];
 
-const TERMINAL = [
-  ["whoami", "Pedro Silva"],
-  ["role", "Software & AI Developer"],
-  ["studying", "MSc CSE @ IST"],
-  ["focus", "AI agents, full-stack web"],
-];
+// One line per project for the list; the full blurb opens in the project view.
+const SHORT: Record<string, string> = {
+  Sophia: "Self-hosted AI agent for Discord that plans and runs multi-step tasks.",
+  ModernBazaar: "Live prices, charts and trade scoring for the Hypixel SkyBlock bazaar.",
+  "ATLAS Onboard Video & SLAM": "Video links, SLAM and person detection for the ATLAS drone.",
+  "Pixel Party Spots": "Shows the best place to stand on every Pixel Party floor.",
+  Timebox: "Study planner where five AI agents vote on your week.",
+  Book2English: "Translates PDFs and fits the text back into the original layout.",
+  "Buckshot Roulette Solver": "Tells you the best move in Buckshot Roulette, and why.",
+  Traveller: "A mystery RPG on Discord where solving ciphers moves the story.",
+  Poeta: "Writing app for rap and poetry with a Portuguese rhyme engine.",
+  "PalmaSat / MoVe": "Flight software for our CanSat Portugal satellite.",
+  "Neuroevolution Flappy Bird": "Flappy Bird played by neural networks that evolve each generation.",
+  "2D game tutorial": "Code from my YouTube series on a 2D fighting game in JavaScript.",
+};
 
-function TechChip({ name, icon }: { name: string; icon: string | null }) {
+function ProjectLinks({ p, big = false }: { p: Project; big?: boolean }) {
+  const primary = big
+    ? "inline-flex h-10 items-center gap-2 rounded-full bg-accent-500 px-4 text-sm font-500 text-white transition-colors hover:bg-accent-400"
+    : "inline-flex items-center gap-1 text-sm text-zinc-300 transition-colors hover:text-white";
+  const secondary = big
+    ? "inline-flex h-10 items-center gap-2 rounded-full border border-line2 px-4 text-sm font-500 text-zinc-200 transition-colors hover:bg-white/5"
+    : "inline-flex items-center gap-1.5 text-sm text-zinc-500 transition-colors hover:text-white";
+  const stop = (e: MouseEvent) => e.stopPropagation();
   return (
-    <span className="inline-flex items-center gap-2 rounded-lg border border-line bg-base/50 px-2.5 py-1.5 text-sm text-zinc-300">
-      {icon ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={icon} alt="" className="h-4 w-4" loading="lazy" />
-      ) : (
-        <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
+    <>
+      {p.live && (
+        <a href={p.live} target="_blank" rel="noreferrer" onClick={stop} className={primary}>
+          {p.liveLabel || "Website"} <HiArrowUpRight className="h-3.5 w-3.5" />
+        </a>
       )}
-      {name}
-    </span>
+      {p.download && (
+        <a href={p.download} target="_blank" rel="noreferrer" onClick={stop} className={primary}>
+          Download <HiArrowUpRight className="h-3.5 w-3.5" />
+        </a>
+      )}
+      {p.code && (
+        <a href={p.code} target="_blank" rel="noreferrer" onClick={stop} className={secondary} aria-label={big ? undefined : `${p.name} code`}>
+          <VscGithub className="h-4 w-4" /> {big && "Code"}
+        </a>
+      )}
+      {p.isPrivate && big && <span className="text-sm text-zinc-500">Private repo</span>}
+    </>
   );
+}
+
+function Icon({ src, size = "h-5 w-5" }: { src: string; size?: string }) {
+  /* eslint-disable-next-line @next/next/no-img-element */
+  return <img src={src} alt="" draggable={false} className={`${size} shrink-0 select-none object-contain`} loading="lazy" />;
 }
 
 function ProjectIcon({ p }: { p: Project }) {
@@ -313,33 +354,25 @@ function ProjectIcon({ p }: { p: Project }) {
   );
 }
 
-function BioLink({ href, icon, children }: { href: string; icon: string; children: string }) {
+/** Stand-in for a missing screenshot: the project's icon over its own blurred glow and a dot grid. */
+function Cover({ p, className }: { p: Project; className: string }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-zinc-200">
+    <div className={`relative isolate grid place-items-center overflow-hidden bg-surface2 ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={icon} alt="" className="h-4 w-4 object-contain" loading="lazy" />
-      <span className="ulink">{children}</span>
-    </a>
+      <img src={p.icon} alt="" aria-hidden className="absolute h-[140%] w-auto -z-10 scale-150 object-contain opacity-25 blur-3xl" />
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] [background-size:14px_14px]" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={p.icon} alt={p.name} className="h-14 w-14 object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.5)] transition-transform duration-500 group-hover:scale-110" />
+    </div>
   );
 }
 
 function ProjectThumb({ p, tall = false }: { p: Project; tall?: boolean }) {
   const h = tall ? "h-72 sm:h-80" : "h-52";
-  if (p.img) {
-    return (
-      /* eslint-disable-next-line @next/next/no-img-element */
-      <img
-        src={p.img}
-        alt={p.name}
-        className={`${h} w-full object-cover object-top`}
-        loading="lazy"
-      />
-    );
-  }
+  if (!p.img) return <Cover p={p} className={`${h} w-full`} />;
   return (
-    <div className={`flex ${h} w-full items-center justify-center bg-gradient-to-br from-accent-600/25 via-surface to-surface`}>
-      <span className="font-jetbrains text-2xl font-600 text-accent-300/80">{p.name}</span>
-    </div>
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img src={p.img} alt={p.name} className={`${h} w-full object-cover object-top`} loading="lazy" />
   );
 }
 
@@ -418,90 +451,47 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: () => void }) {
   );
 }
 
-function ProjectRow({ p, onOpen }: { p: Project; onOpen: () => void }) {
+function ProjectTile({ p, onOpen }: { p: Project; onOpen: () => void }) {
+  const stop = (e: MouseEvent) => e.stopPropagation();
   return (
-    <div
+    <article
       onClick={onOpen}
-      className="group flex cursor-pointer items-center gap-4 px-2 py-4 transition-colors duration-200 hover:bg-surface/50 sm:gap-5"
+      className="card group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-line bg-surface/70 hover:border-accent-500/40 hover:bg-surface"
     >
-      <div className="h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-line sm:h-[4.5rem] sm:w-32">
+      <div className="overflow-hidden border-b border-line">
         {p.img ? (
           /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            src={p.img}
-            alt={p.name}
-            loading="lazy"
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
+          <img src={p.img} alt={p.name} loading="lazy" className="h-36 w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
         ) : (
-          <div className="grid h-full w-full place-items-center bg-gradient-to-br from-accent-600/25 to-surface font-jetbrains text-xs text-accent-300/80">
-            {p.name.split(" ")[0]}
-          </div>
+          <Cover p={p} className="h-36 w-full" />
         )}
       </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-display text-base font-600 text-white"><ProjectIcon p={p} />{p.name}</h3>
-          <TagPills umbrella={p.umbrella} tag={p.tag} size="sm" />
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="inline-flex items-center font-600 text-white">
+            <ProjectIcon p={p} />
+            {p.name}
+          </h3>
+          <span className="mt-0.5 shrink-0 rounded-full bg-accent-500/12 px-2 py-0.5 font-jetbrains text-[10px] text-accent-300 ring-1 ring-accent-500/20">{p.tag}</span>
         </div>
-        <p className="mt-1 line-clamp-1 text-sm text-zinc-400">{p.blurb}</p>
-        <div className="mt-1.5 hidden flex-wrap gap-x-3 gap-y-1 font-jetbrains text-[11px] text-zinc-600 sm:flex">
-          {p.tech.slice(0, 4).map((t) => (
-            <span key={t}>{t}</span>
-          ))}
+        <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{SHORT[p.name] ?? p.blurb}</p>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+          <span className="truncate font-jetbrains text-[11px] text-zinc-600">{p.tech.slice(0, 3).join(", ")}</span>
+          <div className="flex shrink-0 items-center gap-3 text-sm">
+            {(p.live || p.download) && (
+              <a href={p.live || p.download} target="_blank" rel="noreferrer" onClick={stop} className="font-500 text-accent-300 transition-colors hover:text-accent-200">
+                {p.live ? p.liveLabel || "Website" : "Download"} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {p.code && (
+              <a href={p.code} target="_blank" rel="noreferrer" onClick={stop} aria-label={`${p.name} code`} className="text-zinc-500 transition-colors hover:text-white">
+                <VscGithub className="h-4 w-4" />
+              </a>
+            )}
+          </div>
         </div>
       </div>
-      <div className="flex shrink-0 items-center gap-4">
-        <div className="hidden items-center gap-4 text-sm sm:flex">
-          {p.live && (
-            <a
-              href={p.live}
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="font-500 text-accent-300 transition-colors hover:text-accent-400"
-            >
-              {p.liveLabel || "Website"}
-            </a>
-          )}
-          {p.download && (
-            <a
-              href={p.download}
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="font-500 text-accent-300 transition-colors hover:text-accent-400"
-            >
-              Download
-            </a>
-          )}
-          {p.code && (
-            <a
-              href={p.code}
-              target="_blank"
-              rel="noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              aria-label="Code"
-              className="text-zinc-400 transition-colors hover:text-white"
-            >
-              <VscGithub className="h-[18px] w-[18px]" />
-            </a>
-          )}
-        </div>
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          className="h-[18px] w-[18px] shrink-0 text-zinc-600 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent-300"
-        >
-          <path d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </div>
-    </div>
+    </article>
   );
 }
 
@@ -517,75 +507,156 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <div
-      onClick={onClose}
-      className="fixed inset-0 z-[60] grid place-items-center bg-black/75 p-4 backdrop-blur-sm sm:p-8"
-    >
+    <div onClick={onClose} className="fixed inset-0 z-[60] grid place-items-center bg-black/70 p-4 backdrop-blur-sm sm:p-8">
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={p.name}
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line bg-surface shadow-2xl shadow-black/60"
+        className="modal-in relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line bg-surface shadow-2xl shadow-black/60"
       >
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-lg bg-black/40 text-zinc-300 backdrop-blur hover:bg-black/60 hover:text-white transition-colors"
+          className="absolute right-3 top-3 z-10 grid h-8 w-8 cursor-pointer place-items-center rounded-full bg-black/50 text-zinc-300 backdrop-blur transition-colors hover:bg-black/70 hover:text-white"
         >
-          ✕
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
-        <ProjectThumb p={p} tall />
-        <div className="p-6 sm:p-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <h3 className="inline-flex items-center font-display text-2xl font-700 text-white"><ProjectIcon p={p} />{p.name}</h3>
-            <TagPills umbrella={p.umbrella} tag={p.tag} size="md" />
+        {p.img && (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img src={p.img} alt="" className="aspect-[16/9] w-full border-b border-line object-cover object-top" />
+        )}
+        <div className="p-6 sm:p-7">
+          <div className="flex items-center gap-2.5">
+            <Icon src={p.icon} />
+            <h3 className="text-xl font-600 text-white">{p.name}</h3>
           </div>
           <p className="mt-4 leading-relaxed text-zinc-300">{p.blurb}</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {p.tech.map((t) => (
-              <span key={t} className="rounded-lg border border-line bg-base/50 px-2.5 py-1 font-jetbrains text-[12px] text-zinc-400">
-                {t}
-              </span>
-            ))}
-          </div>
-          <div className="mt-7 flex flex-wrap gap-3">
-            {p.live && (
-              <a
-                href={p.live}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-motion inline-flex items-center gap-2 rounded-xl bg-accent-500 px-5 py-2.5 font-500 text-white hover:bg-accent-400"
-              >
-                {p.liveLabel || "Website"} <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {p.download && (
-              <a
-                href={p.download}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-motion inline-flex items-center gap-2 rounded-xl bg-accent-500 px-5 py-2.5 font-500 text-white hover:bg-accent-400"
-              >
-                Download <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            {p.code && (
-              <a
-                href={p.code}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-motion inline-flex items-center gap-2 rounded-xl border border-line bg-white/[0.02] px-5 py-2.5 font-500 text-zinc-200 hover:bg-white/5"
-              >
-                <VscGithub className="h-[18px] w-[18px]" /> View code
-              </a>
-            )}
-            {p.isPrivate && (
-              <span className="inline-flex items-center font-jetbrains text-[12px] text-zinc-500">
-                private repo
-              </span>
-            )}
+          <p className="mt-4 font-jetbrains text-[13px] text-zinc-500">{p.tech.join(", ")}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            <ProjectLinks p={p} big />
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+const NOW = [
+  ["studying", "MSc Computer Science and Engineering, IST"],
+  ["working", "drone software at AeroTec ATLAS"],
+  ["building", "Sophia, an AI agent for Discord"],
+];
+
+const SLUGS: Record<string, string> = { "Pixel Party Spots": "spots", "Buckshot Roulette Solver": "buckshot" };
+const slug = (p: Project) => SLUGS[p.name] ?? p.name.split(/[ /]/)[0].replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+const TERM_PROJECTS = [...FEATURED, ...EXTRA_PROJECTS].slice(0, 8);
+
+function Terminal({ onOpen }: { onOpen: (p: Project) => void }) {
+  const [open, setOpen] = useState<Project | null>(null);
+  const [typed, setTyped] = useState(0);
+  const text = open ? SHORT[open.name] ?? open.blurb : "";
+
+  const body = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setTyped(text.length);
+    setTyped(0);
+    const id = setInterval(() => setTyped((n) => (n >= text.length ? (clearInterval(id), n) : n + 2)), 16);
+    return () => clearInterval(id);
+  }, [open, text]);
+
+  useEffect(() => {
+    body.current?.scrollTo({ top: body.current.scrollHeight });
+  }, [open, typed]);
+
+  let t = 150;
+  const d = (step: number) => ({ animationDelay: `${(t += step)}ms` });
+  const prompt = <span className="text-accent-400">$</span>;
+  return (
+    <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-2xl shadow-black/40">
+      <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+        <div className="flex gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+          <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+          <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+        </div>
+        <span className="font-jetbrains text-[11px] text-zinc-500">~/pedro</span>
+        <span className="w-[42px]" />
+      </div>
+      <div ref={body} className="term-scroll h-[17rem] space-y-4 overflow-y-auto px-5 py-5 font-jetbrains text-[13px] leading-6">
+        <div>
+          <p className="term-line text-zinc-300" style={d(0)}>{prompt} cat now.txt</p>
+          {NOW.map(([k, v]) => (
+            <p key={k} className="term-line grid grid-cols-[5.5rem_1fr]" style={d(120)}>
+              <span className="text-zinc-500">{k}</span>
+              <span className="text-zinc-200">{v}</span>
+            </p>
+          ))}
+        </div>
+        <div>
+          <p className="term-line text-zinc-300" style={d(250)}>{prompt} ls projects/</p>
+          <div className="term-line -mx-1.5 flex flex-wrap" style={d(120)}>
+            {TERM_PROJECTS.map((p) => (
+              <button
+                key={p.name}
+                type="button"
+                onClick={() => setOpen(p)}
+                aria-pressed={open === p}
+                className={`rounded px-1.5 transition-colors hover:bg-accent-500/15 hover:text-accent-200 focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent-400 ${
+                  open === p ? "bg-accent-500/20 text-accent-200" : "text-accent-300"
+                }`}
+              >
+                {slug(p)}/
+              </button>
+            ))}
+          </div>
+        </div>
+        <div>
+          {open ? (
+            <>
+              <p className="text-zinc-300">{prompt} cat {slug(open)}/README</p>
+              <p className="text-zinc-200">
+                {text.slice(0, typed)}
+                {typed < text.length && <span className="cursor">_</span>}
+              </p>
+              {typed >= text.length && (
+                <p className="mt-1 flex flex-wrap gap-x-3 text-zinc-500">
+                  <span>{open.tech.slice(0, 4).join(", ")}</span>
+                  <button type="button" onClick={() => onOpen(open)} className="text-accent-300 transition-colors hover:text-accent-200">
+                    open ↗
+                  </button>
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="term-line text-zinc-300" style={d(250)}>
+              {prompt} <span className="cursor">_</span>
+              <span className="ml-3 text-zinc-600"># click a folder</span>
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Heading({ id, children }: { id?: string; children: ReactNode }) {
+  return (
+    <h2 id={id} className="reveal scroll-mt-24 text-2xl font-600 tracking-tight text-white">
+      {children}
+    </h2>
+  );
+}
+
+function BioLink({ href, icon, children }: { href: string; icon: string; children: string }) {
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="whitespace-nowrap text-zinc-200 transition-colors hover:text-white">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={icon} alt="" draggable={false} className="mr-1.5 inline h-4 w-4 select-none object-contain align-[-0.15em]" />
+      <span className="ulink">{children}</span>
+    </a>
   );
 }
 
@@ -595,365 +666,298 @@ const Home = ({ songs, repos }: Props) => {
   const rest = FEATURED.slice(2);
 
   useEffect(() => {
-    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const els = document.querySelectorAll(".reveal");
     if (reduce || !("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("in"));
       return;
     }
     const io = new IntersectionObserver(
-      (entries) => {
+      (entries) =>
         entries.forEach((e) => {
           if (e.isIntersecting) {
             e.target.classList.add("in");
             io.unobserve(e.target);
           }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        }),
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
     );
     els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
-  const featuredNames = new Set([
-    "sophia",
-    "timebox",
-    "modernbazaar",
-    "book2english",
-    "poeta",
-    "traveller",
-    "neuroevolution-flappy-bird",
-    "buckshot-roulette-solver",
-    "cansat-palmasat",
-    "jogo2d-javascript",
-    "portfolio",
-  ]);
-  const more = (repos || []).filter((r) => !featuredNames.has(r.name.toLowerCase())).slice(0, 10);
+  const shown = new Set([...FEATURED, ...EXTRA_PROJECTS].map((p) => p.code?.split("/").pop()?.toLowerCase()).filter(Boolean));
+  shown.add("portfolio");
+  const more = (repos || []).filter((r) => !shown.has(r.name.toLowerCase())).slice(0, 10);
 
   return (
-    <div className="min-h-screen bg-base font-sans text-zinc-300 antialiased">
+    <div className="relative min-h-screen overflow-x-hidden bg-base font-sans text-zinc-300 antialiased">
       <Head>
-        <title>Pedro Silva, Software & AI Developer</title>
-        <meta
-          name="description"
-          content="Pedro Silva (zF4ke), a developer from Portugal. MSc Computer Science at IST. AI agents, full-stack web, and autonomous drones."
-        />
+        <title>Pedro Silva</title>
+        <meta name="description" content="Developer from Portugal. AI agents, web apps and drone software." />
         <link rel="icon" type="image/png" href="/images/character.png" />
         <link rel="apple-touch-icon" href="/images/character.png" />
       </Head>
 
-      {/* nav */}
-      <header className="sticky top-0 z-40 border-b border-line bg-base/80 backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-          <a href="#top" className="inline-flex items-center gap-2.5 font-jetbrains text-sm text-zinc-300 hover:text-white transition-colors">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/character.png"
-              alt=""
-              className="h-8 w-8 object-contain"
-            />
-            <span>Pedro Silva</span>
+      <div className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[42rem]" aria-hidden="true" />
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-base/70 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-[76rem] items-center justify-between px-5 py-3.5 sm:px-8">
+          <a href="#top" className="inline-flex items-center gap-2.5 font-jetbrains text-sm text-zinc-300 transition-colors hover:text-white">
+            <Icon src="/images/character.png" size="h-8 w-8" />
+            Pedro Silva
           </a>
-          <div className="hidden items-center gap-7 text-sm text-zinc-400 sm:flex">
-            <a href="#about" className="hover:text-white transition-colors">About</a>
-            <a href="#projects" className="hover:text-white transition-colors">Projects</a>
-            <a href="#experience" className="hover:text-white transition-colors">Experience</a>
-            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+          <div className="hidden items-center gap-1 text-sm text-zinc-400 md:flex">
+            {["Projects", "Experience", "Tools", "Contact"].map((l) => (
+              <a key={l} href={`#${l.toLowerCase()}`} className="rounded-full px-3 py-1.5 transition-colors hover:bg-white/5 hover:text-white">
+                {l}
+              </a>
+            ))}
           </div>
           <div className="flex items-center gap-2">
             <a
               href="/Pedro-Silva-CV.pdf"
               download
-              className="btn-motion inline-flex items-center gap-1.5 rounded-lg border border-line px-3.5 py-2 text-sm font-500 text-zinc-300 hover:border-white/25 hover:bg-white/5 hover:text-white"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line2 px-3.5 text-sm font-500 text-zinc-300 hover:bg-white/5 hover:text-white press"
             >
-              <svg viewBox="0 0 24 24" className="h-[15px] w-[15px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 21h14" />
-              </svg>
-              CV
+              <HiOutlineArrowDownTray className="h-4 w-4" /> CV
             </a>
             <a
               href="mailto:pedrohsilva955@gmail.com"
-              className="btn-motion rounded-lg bg-accent-500 px-3.5 py-2 text-sm font-500 text-white hover:bg-accent-400"
+              className="hidden h-9 items-center rounded-full bg-accent-500 px-4 text-sm font-500 text-white hover:bg-accent-400 sm:inline-flex press"
             >
               Get in touch
             </a>
           </div>
         </nav>
       </header>
+      <div className="relative mx-auto max-w-[76rem] px-5 sm:px-8">
 
-      <main id="top">
-        {/* hero */}
-        <section className="glow relative overflow-hidden">
-          <div className="grid-bg absolute inset-0"></div>
-          <div className="relative z-10 mx-auto grid max-w-5xl gap-12 px-6 pt-20 pb-24 md:grid-cols-[1.15fr_1fr] md:items-center md:pt-24">
+        <main id="top">
+          <section className="grid gap-12 pt-16 pb-28 sm:pt-28 md:grid-cols-2 lg:gap-24 md:items-center">
             <div>
-              <h1 className="reveal text-4xl font-700 leading-[1.07] tracking-tight text-white sm:text-5xl">
-                I like making <br className="hidden sm:block" />
-                computers <span className="text-accent-400">smarter</span>.
-              </h1>
-              <p className="reveal mt-6 max-w-lg text-lg leading-relaxed text-zinc-400">
-                I&apos;m Pedro, a {AGE} year old developer from Portugal <Emoji symbol="🇵🇹" />. I work on
-                AI agents, full-stack web, and software for autonomous drones. I like building tools
-                that feel effortless to use and help people make smarter decisions.
-              </p>
-              <div className="reveal mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#projects"
-                  className="rounded-xl bg-white px-5 py-3 font-500 text-base text-zinc-950 hover:bg-zinc-200 transition-colors"
-                >
-                  See my work
-                </a>
-                <a
-                  href="https://github.com/zf4ke"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-line bg-white/[0.02] px-5 py-3 font-500 text-zinc-200 hover:bg-white/5 transition-colors"
-                >
-                  <VscGithub className="h-[18px] w-[18px]" /> GitHub
-                </a>
-              </div>
-              <div className="reveal mt-8 flex items-center gap-4 text-zinc-500">
-                {SOCIALS.map(({ name, url, Icon }) => (
-                  <a key={name} href={url} target="_blank" rel="noreferrer" aria-label={name} className="hover:text-white transition-colors">
-                    <Icon className="h-[18px] w-[18px]" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* terminal card */}
-            <div className="reveal md:animate-floaty">
-              <div className="overflow-hidden rounded-2xl border border-line bg-surface/80 shadow-2xl shadow-black/40 backdrop-blur">
-                <div className="flex items-center gap-1.5 border-b border-line bg-white/[0.02] px-4 py-3">
-                  <span className="h-3 w-3 rounded-full bg-white/15"></span>
-                  <span className="h-3 w-3 rounded-full bg-white/15"></span>
-                  <span className="h-3 w-3 rounded-full bg-white/15"></span>
-                  <span className="ml-2 font-jetbrains text-[12px] text-zinc-500">zf4ke@archlinux: ~</span>
-                </div>
-                <div className="p-5 font-jetbrains text-[13px] leading-relaxed">
-                  <p className="text-zinc-500">
-                    <span className="text-accent-400">$</span> neofetch
-                  </p>
-                  <div className="mt-3 space-y-1.5">
-                    {TERMINAL.map(([k, v]) => (
-                      <div key={k} className="flex gap-3">
-                        <span className="w-20 shrink-0 text-accent-300">{k}</span>
-                        <span className="text-zinc-300">{v}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="mt-4 text-zinc-500">
-                    <span className="text-accent-400">$</span> <span className="animate-pulse">_</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* about */}
-        <section id="about" className="border-t border-line">
-          <div className="mx-auto max-w-3xl px-6 py-20 md:py-24">
-            <p className="reveal font-jetbrains text-sm text-accent-300">{"// about"}</p>
-            <div className="reveal mt-5 space-y-5 text-lg leading-relaxed text-zinc-400">
+            <h1 className="reveal text-4xl font-700 leading-[1.08] tracking-tight text-white sm:text-[3.4rem]">
+              I like making <br />
+              computers <span className="smarter">smarter</span>.
+            </h1>
+            <div className="reveal mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-zinc-400">
               <p>
-                I&apos;m doing a Master&apos;s in Computer Science and Engineering at IST, after my
-                Bachelor&apos;s at FCUL. Most of what I build involves AI agents or full-stack web.
+                I&apos;m Pedro, a {AGE} year old developer from Portugal <Emoji symbol="🇵🇹" />. I work on AI agents,
+                full-stack web, and software for autonomous drones. I like building tools that feel effortless to use
+                and help people make smarter decisions.
               </p>
-              <p>
-                I like working at the edge of research and engineering, taking an idea and figuring
-                out how to get it working in practice. That&apos;s part of what I do at{" "}
+              <p className="text-[16px]">
+                Master&apos;s in Computer Science and Engineering at IST. Software at{" "}
                 <BioLink href="https://aerotec.pt/atlas" icon="/images/link-icons/aerotec.png">
                   AeroTec ATLAS
                 </BioLink>
-                , writing software for autonomous drones, and in my own projects.
-              </p>
-              <p>
-                Outside of code I solve{" "}
+                . Outside of code I solve{" "}
                 <BioLink href="https://enigmatics.org/profile/zf4ke" icon="/images/link-icons/puzzles.png">
                   puzzles
                 </BioLink>{" "}
-                and ARGs, and I run a{" "}
+                and ARGs, and I make{" "}
                 <BioLink href="https://youtube.com/@zFake" icon="/images/link-icons/youtube.png">
-                  YouTube channel
-                </BioLink>{" "}
-                where I share what I learn about coding, science and math.
+                  YouTube videos
+                </BioLink>
+                .
               </p>
             </div>
-          </div>
-        </section>
+            <div className="reveal mt-7 flex flex-wrap items-center gap-2">
+              <a
+                href="mailto:pedrohsilva955@gmail.com"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-500 text-zinc-950 hover:bg-zinc-200 press"
+              >
+                <HiOutlineEnvelope className="h-4 w-4" /> Email me
+              </a>
+              {SOCIALS.map(({ name, url, Icon: SocialIcon }) => (
+                <a
+                  key={name}
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={name}
+                  title={name}
+                  className="grid h-10 w-10 place-items-center rounded-full text-zinc-500 transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  <SocialIcon className="h-[18px] w-[18px]" />
+                </a>
+              ))}
+            </div>
+            </div>
+            <div className="reveal">
+              <Terminal onOpen={setSelected} />
+            </div>
+          </section>
 
-        {/* projects */}
-        <section id="projects" className="border-t border-line">
-          <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
-            <p className="reveal font-jetbrains text-sm text-accent-300">{"// projects"}</p>
-            <h2 className="reveal mt-3 font-display text-3xl font-700 tracking-tight text-white">Things I&apos;ve built</h2>
-            <p className="reveal mt-3 max-w-xl text-zinc-400">
-              Click a project for the full description and links.
-            </p>
-
-            {/* two flagships as large image-forward cards */}
-            <div className="reveal mt-12 grid gap-5 sm:grid-cols-2">
+          <section className="mx-auto max-w-5xl pb-24">
+            <Heading id="projects">Projects</Heading>
+            <div className="reveal mt-5 grid gap-4 sm:grid-cols-2">
               {featured.map((p) => (
                 <ProjectCard key={p.name} p={p} onOpen={() => setSelected(p)} />
               ))}
             </div>
-
-            {/* the rest as a compact index */}
-            <div className="reveal mt-6 divide-y divide-line border-t border-line">
+            <div className="reveal mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {rest.map((p) => (
-                <ProjectRow key={p.name} p={p} onOpen={() => setSelected(p)} />
+                <ProjectTile key={p.name} p={p} onOpen={() => setSelected(p)} />
               ))}
             </div>
-
             <ProjectsDisclosure>
-              <div className="mt-6 divide-y divide-line border-t border-line">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {EXTRA_PROJECTS.map((p) => (
-                  <ProjectRow key={p.name} p={p} onOpen={() => setSelected(p)} />
+                  <ProjectTile key={p.name} p={p} onOpen={() => setSelected(p)} />
                 ))}
               </div>
               {more.length > 0 && (
-                <div className="mt-10">
-                  <p className="font-jetbrains text-sm text-zinc-500">{"// more on github"}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {more.map((r) => (
-                      <a
-                        key={r.name}
-                        href={r.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="rounded-lg border border-line bg-surface/60 px-3 py-1.5 font-jetbrains text-[12px] text-zinc-400 hover:border-accent-500/40 hover:text-white transition-colors"
-                      >
-                        {r.name}
-                      </a>
-                    ))}
-                  </div>
+                <div className="mt-8 flex flex-wrap items-center gap-2">
+                  <span className="mr-1 text-sm text-zinc-500">More on GitHub</span>
+                  {more.map((r) => (
+                    <a
+                      key={r.name}
+                      href={r.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-line px-3 py-1 font-jetbrains text-[12px] text-zinc-400 hover:border-line2 hover:text-white press"
+                    >
+                      {r.name}
+                    </a>
+                  ))}
                 </div>
               )}
             </ProjectsDisclosure>
-          </div>
-        </section>
+          </section>
 
-        {/* experience */}
-        <section id="experience" className="border-t border-line bg-surface/30">
-          <div className="mx-auto max-w-3xl px-6 py-20 md:py-28">
-            <p className="reveal font-jetbrains text-sm text-accent-300">{"// experience"}</p>
-            <h2 className="reveal mt-3 font-display text-3xl font-700 tracking-tight text-white">Where I&apos;ve put it to work</h2>
-            <div className="mt-12">
-              {EXPERIENCE.map((e) => (
-                <div
-                  key={e.role + e.org}
-                  className="reveal grid gap-3 border-t border-line py-7 md:grid-cols-[180px_1fr] md:gap-8"
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="flex gap-3 items-center">
-                        <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-accent-500/12 text-accent-300 ring-1 ring-accent-500/20">
+          <section className="mx-auto max-w-5xl pb-24">
+            <Heading id="experience">Experience</Heading>
+            <ol className="relative mt-8">
+              {EXPERIENCE.map((e, i) => {
+                const now = e.period.includes("now");
+                const last = i === EXPERIENCE.length - 1;
+                return (
+                  <li key={e.org} className="reveal relative grid grid-cols-[2.5rem_1fr] gap-x-5 md:grid-cols-[8rem_2.5rem_1fr]">
+                    <p className="hidden pt-2.5 text-right font-jetbrains text-xs text-zinc-500 md:block">{e.period}</p>
+                    <div className="relative flex justify-center">
+                      {!last && <span className="absolute top-11 bottom-1 w-px bg-line2" />}
+                      <span
+                        className={`relative z-10 grid h-10 w-10 place-items-center rounded-xl ring-1 ring-inset ${
+                          now
+                            ? "bg-surface2 text-accent-300 ring-line2"
+                            : "bg-surface2 text-zinc-400 ring-line2"
+                        }`}
+                      >
                         <e.Icon className="h-4 w-4" />
                       </span>
-                      <div>
-                        <p className="font-jetbrains text-[12px] text-zinc-500">{e.period}</p>
-                        <a
-                          href={e.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="ulink mt-1 inline-block font-600 text-white"
-                        >
-                          {e.org}
-                        </a>
-                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <p className="font-500 text-zinc-200">{e.role}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">{e.note}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+                    <a href={e.url} target="_blank" rel="noreferrer" className={`group block ${last ? "" : "pb-10"}`}>
+                      <div className="flex flex-wrap items-baseline gap-x-3 pt-1.5">
+                        <span className="font-600 text-white transition-colors group-hover:text-accent-200">{e.org}</span>
+                        <span className="text-sm text-accent-300">{e.role}</span>
+                        <span className="font-jetbrains text-xs text-zinc-500 md:hidden">{e.period}</span>
+                      </div>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">{e.note}</p>
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
 
-        {/* skills */}
-        <section className="border-t border-line">
-          <div className="mx-auto max-w-5xl px-6 py-20 md:py-24">
-            <p className="reveal font-jetbrains text-sm text-accent-300">{"// toolbox"}</p>
-            <h2 className="reveal mt-3 font-display text-3xl font-700 tracking-tight text-white">What I work with</h2>
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <section className="mx-auto max-w-5xl pb-24">
+            <Heading id="tools">Tools</Heading>
+            <div className="mt-8 divide-y divide-line border-y border-line">
               {SKILLS.map((g) => (
-                <div key={g.label} className="reveal rounded-2xl border border-line bg-surface/60 p-6 shadow-lift">
-                  <h3 className="font-jetbrains text-sm text-accent-300">{g.label}</h3>
-                  <div className="mt-4 flex flex-wrap gap-2">
+                <div key={g.label} className="reveal grid gap-3 py-5 md:grid-cols-[8rem_1fr] md:gap-x-20">
+                  <h3 className="pt-1.5 text-sm text-zinc-500 md:text-right">{g.label}</h3>
+                  <div className="flex flex-wrap gap-x-5 gap-y-3">
                     {g.items.map((it) => (
-                      <TechChip key={it.name} name={it.name} icon={it.icon} />
+                      <span key={it.name} className="group inline-flex items-center gap-2 py-1 text-[15px] text-zinc-300 transition-colors hover:text-white">
+                        {it.icon ? (
+                          <Icon src={it.icon} size="h-[18px] w-[18px] grayscale-[35%] transition group-hover:grayscale-0" />
+                        ) : (
+                          <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
+                        )}
+                        {it.name}
+                      </span>
                     ))}
                   </div>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* services */}
-        <section className="border-t border-line bg-surface/30">
-          <div className="mx-auto max-w-3xl px-6 py-20 md:py-24">
-            <p className="reveal font-jetbrains text-sm text-accent-300">{"// freelance"}</p>
-            <h2 className="reveal mt-3 font-display text-3xl font-700 tracking-tight text-white">Need something built?</h2>
-            <p className="reveal mt-4 text-lg leading-relaxed text-zinc-400">
-              I take on small, well-scoped jobs with a fixed quote and a 24 to 48h turnaround. Websites and
-              landing pages, bug fixes, Python or JavaScript automation, AI integrations, and data work.
-            </p>
-            <p className="reveal mt-4 text-zinc-400">
-              Describe what you need in two sentences and you&apos;ll get a quote and a delivery date,
-              usually the same day.{" "}
-              <a href="mailto:pedrohsilva955@gmail.com" className="ulink text-accent-300">
-                Send me a message
-              </a>
-              .
-            </p>
-          </div>
-        </section>
+          <section className="mx-auto max-w-5xl pb-12">
+            <div className="reveal relative overflow-hidden rounded-2xl border border-accent-500/25 bg-gradient-to-br from-accent-500/[0.14] via-surface to-surface p-6 sm:p-8">
+              <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <div className="max-w-2xl">
+                  <h2 id="freelance" className="scroll-mt-24 text-2xl font-600 tracking-tight text-white">Need something built?</h2>
+                  <p className="mt-3 leading-relaxed text-zinc-400">
+                    I take small jobs with a fixed quote, usually done in 24 to 48 hours. Websites, bug fixes, Python or
+                    JavaScript automation, AI integrations and data work. Tell me what you need in a couple of sentences
+                    and I&apos;ll reply with a price and a date.
+                  </p>
+                </div>
+                <a
+                  href="mailto:pedrohsilva955@gmail.com?subject=Freelance%20job"
+                  className="inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-full bg-white px-5 text-sm font-500 text-zinc-950 hover:bg-zinc-200 md:self-center press"
+                >
+                  <HiOutlineEnvelope className="h-4 w-4" /> Ask for a quote
+                </a>
+              </div>
+            </div>
+          </section>
 
-        {/* contact */}
-        <section id="contact" className="aura border-t border-line">
-          <div className="mx-auto max-w-3xl px-6 py-24 text-center md:py-32">
-            <p className="reveal font-jetbrains text-sm text-accent-300">{"// say hi"}</p>
-            <h2 className="reveal mt-4 font-display text-4xl font-700 tracking-tight text-white sm:text-5xl">
-              Let&apos;s build something.
-            </h2>
+          <section id="contact" className="contact-aura relative isolate mx-auto max-w-5xl pt-12 pb-24 text-center sm:pb-32">
+            <h2 className="reveal text-4xl font-700 tracking-tight text-white sm:text-5xl">Say hi 👋</h2>
             <p className="reveal mx-auto mt-5 max-w-md text-lg text-zinc-400">
-              Whether it is a job, a freelance project, or just a good puzzle, my inbox is open.
+              Whether it's a job, a freelance project, or just a good puzzle, send me a message.
             </p>
-            <div className="reveal mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <div className="reveal mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href="https://discord.com/users/676156690395037713/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-12 items-center gap-2.5 rounded-full bg-accent-500 px-6 font-500 text-white hover:bg-accent-400 press"
+              >
+                <SiDiscord className="h-5 w-5" /> Message me on Discord
+              </a>
               <a
                 href="mailto:pedrohsilva955@gmail.com"
-                className="btn-motion inline-flex items-center gap-2 rounded-xl bg-accent-500 px-6 py-3.5 font-500 text-white hover:bg-accent-400"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-line2 px-6 font-500 text-zinc-300 hover:bg-white/5 hover:text-white press"
               >
-                <HiOutlineMail className="h-5 w-5" /> pedrohsilva955@gmail.com
+                <HiOutlineEnvelope className="h-5 w-5" /> pedrohsilva955@gmail.com
               </a>
             </div>
-            <div className="reveal mt-8 flex items-center justify-center gap-5 text-zinc-500">
-              {SOCIALS.map(({ name, url, Icon }) => (
-                <a key={name} href={url} target="_blank" rel="noreferrer" aria-label={name} className="icon-life hover:text-white">
-                  <Icon className="h-5 w-5" />
+            <p className="reveal mt-4 text-sm text-zinc-500">Discord is where I reply fastest.</p>
+            <div className="reveal mt-7 flex items-center justify-center gap-1">
+              {SOCIALS.map(({ name, url, Icon: SocialIcon }) => (
+                <a
+                  key={name}
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={name}
+                  title={name}
+                  className="icon-pop grid h-10 w-10 place-items-center rounded-full text-zinc-500 hover:bg-white/5 hover:text-white"
+                >
+                  <SocialIcon className="h-5 w-5" />
                 </a>
               ))}
             </div>
-          </div>
-        </section>
-      </main>
+          </section>
+        </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-zinc-600 sm:flex-row">
-          <span className="font-jetbrains">© {new Date().getFullYear()} Pedro Silva</span>
-          <div className="flex items-center gap-5 font-jetbrains text-[12px]">
-            <a href="https://github.com/zf4ke" target="_blank" rel="noreferrer" className="hover:text-zinc-300 transition-colors">GitHub</a>
-            <a href="https://youtube.com/@zFake" target="_blank" rel="noreferrer" className="hover:text-zinc-300 transition-colors">YouTube</a>
-            <a href="https://linkedin.com/in/zf4ke" target="_blank" rel="noreferrer" className="hover:text-zinc-300 transition-colors">LinkedIn</a>
-          </div>
-        </div>
-      </footer>
+        <footer className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 border-t border-line py-8 text-sm text-zinc-500">
+          <span>© {new Date().getFullYear()} Pedro Silva</span>
+          <a
+            href="https://ko-fi.com/zf4ke"
+            target="_blank"
+            rel="noreferrer"
+            title="Only donate if you have a job and don't need the money!"
+            className="group inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:text-accent-300"
+          >
+            <span className="transition-transform duration-200 group-hover:scale-125">♡</span> donate
+          </a>
+        </footer>
+      </div>
 
-      {/* floating music player, an easter egg from the old site */}
       <FloatingPlayer songs={songs} />
 
       {selected && <ProjectModal p={selected} onClose={() => setSelected(null)} />}

@@ -12,10 +12,10 @@
   justify-content: center;
   gap: 10px;
   padding: 10px 20px;
-  border: 1px solid rgba(139, 145, 251, 0.25);
+  border: 1px solid rgba(167, 139, 250, 0.25);
   border-radius: 999px;
-  background: rgba(109, 113, 249, 0.06);
-  color: #b6b9fd;
+  background: rgba(139, 92, 246, 0.06);
+  color: #c4b5fd;
   font-size: 14px;
   font-weight: 500;
   user-select: none;
@@ -24,9 +24,9 @@
 
 .trigger:hover {
   transform: translateY(-1px);
-  border-color: rgba(139, 145, 251, 0.5);
-  background: rgba(109, 113, 249, 0.12);
-  box-shadow: 0 0 0 4px rgba(109, 113, 249, 0.04);
+  border-color: rgba(167, 139, 250, 0.5);
+  background: rgba(139, 92, 246, 0.12);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.04);
 }
 
 .trigger:active { transform: scale(0.97); }
@@ -59,3 +59,6 @@
   .trigger, .chevron, .panel, .body { transition: none; }
   .trigger:hover, .trigger:active { transform: none; }
 }
+
+.trigger:active { transform: scale(0.96); }
+@media (prefers-reduced-motion: reduce) { .trigger:active { transform: none; } }

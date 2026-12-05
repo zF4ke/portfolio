@@ -9,8 +9,8 @@
 }
 
 .control:hover:not(:disabled) {
-  background: rgba(139, 145, 251, 0.08);
-  color: #b6b9fd;
+  background: rgba(167, 139, 250, 0.08);
+  color: #c4b5fd;
   transform: translateY(-1px) scale(1.06);
 }
 
@@ -29,13 +29,13 @@
   cursor: pointer;
 }
 
-.slider:focus-visible { outline: 2px solid #8b91fb; outline-offset: 5px; }
+.slider:focus-visible { outline: 2px solid #a78bfa; outline-offset: 5px; }
 .slider::-webkit-slider-thumb {
   width: 10px;
   height: 10px;
   appearance: none;
   border-radius: 50%;
-  background: #b6b9fd;
+  background: #c4b5fd;
   transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .slider::-moz-range-thumb {
@@ -43,7 +43,7 @@
   height: 10px;
   border: 0;
   border-radius: 50%;
-  background: #b6b9fd;
+  background: #c4b5fd;
 }
 .slider:hover::-webkit-slider-thumb,
 .slider:focus-visible::-webkit-slider-thumb { transform: scale(1.25); }
@@ -59,7 +59,7 @@
   padding: 10px 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  background: #16151e;
+  background: #111113;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   opacity: 0;
   visibility: hidden;

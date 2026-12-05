@@ -7,25 +7,22 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        jetbrains: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        jetbrains: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        'purple': '#6d71f9',
-        'dark-purple': '#4b4eab',
-        'dark-blurple': '#16151f',
-        // neutral ramp, off-tones for depth (never pure black)
-        base: '#0e0d14',       // canvas
-        surface: '#16151e',    // surface
-        surface2: '#1c1b26',   // well / raised
-        line: 'rgba(255,255,255,0.07)',
-        line2: 'rgba(255,255,255,0.12)',
+        base: '#09090b',
+        surface: '#111113',
+        surface2: '#18181b',
+        line: 'rgba(255,255,255,0.08)',
+        line2: 'rgba(255,255,255,0.14)',
         accent: {
-          300: '#aab0ff',
-          400: '#8b91fb',
-          500: '#6d71f9',
-          600: '#585ce6',
+          200: '#ddd6fe',
+          300: '#c4b5fd',
+          400: '#a78bfa',
+          500: '#8b5cf6',
+          600: '#7c3aed',
         },
       },
       transitionTimingFunction: {
@@ -35,15 +32,6 @@ module.exports = {
       },
       boxShadow: {
         lift: '0 10px 30px -12px rgba(8,7,14,0.7)',
-      },
-      keyframes: {
-        floaty: {
-          '0%,100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-6px)' },
-        },
-      },
-      animation: {
-        floaty: 'floaty 6s ease-in-out infinite',
       },
     },
   },
