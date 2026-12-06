@@ -160,15 +160,6 @@ const FEATURED: Project[] = [
     img: "/images/projects/book2english.png",
     live: "https://book2english.zf4ke.me",
     code: "https://github.com/zF4ke/Book2English",
-  },  {
-    name: "Traveller",
-    icon: "/images/project-icons/traveller.png",
-    umbrella: "Games",
-    tag: "Game engine",
-    blurb:
-      "A multiplayer mystery RPG played through Discord, where solving ciphers drives the story and player progression. A platform-independent TypeScript engine runs data-driven campaigns, while a Next.js dashboard supports content authoring and playable previews.",
-    tech: ["TS monorepo", "MongoDB", "discord.js", "Next.js"],
-    isPrivate: true,
   },
 
 
@@ -191,6 +182,15 @@ const EXTRA_PROJECTS: Project[] = [
     img: "/images/projects/poeta.png",
     live: "https://poeta.zf4ke.me",
     code: "https://github.com/zF4ke/poeta",
+  },  {
+    name: "Traveller",
+    icon: "/images/project-icons/traveller.png",
+    umbrella: "Games",
+    tag: "Game engine",
+    blurb:
+      "A multiplayer mystery RPG played through Discord, where solving ciphers drives the story and player progression. A platform-independent TypeScript engine runs data-driven campaigns, while a Next.js dashboard supports content authoring and playable previews.",
+    tech: ["TS monorepo", "MongoDB", "discord.js", "Next.js"],
+    isPrivate: true,
   },  {
     name: "PalmaSat / MoVe",
     icon: "/images/project-icons/cansat.svg",
