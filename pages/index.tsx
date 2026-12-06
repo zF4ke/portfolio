@@ -73,6 +73,19 @@ const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
 
 const FEATURED: Project[] = [
   {
+    name: "Ada",
+    icon: "/images/project-icons/ada.svg",
+    umbrella: "AI",
+    tag: "AI assistant",
+    blurb:
+      "A personal AI assistant for Windows that remembers what matters and keeps working while you talk. Ada runs several tasks in the background that you can inspect, steer or stop from chat, keeps notes with their sources, and revisits them while idle to find useful connections. Ask it for a new tool and it builds a plugin; ask it to change how it works and it edits its own source through checked builds. It uses your browser and desktop apps, replies with charts and calculators you can adjust, works with OpenRouter, subscriptions or local models, and syncs knowledge between PCs.",
+    tech: ["TypeScript", "Electron", "React", "SQLite", "LLM agents"],
+    img: "/images/projects/ada.png",
+    live: "https://github.com/zF4ke/ada/releases/latest",
+    liveLabel: "Download for Windows",
+    code: "https://github.com/zF4ke/ada",
+  },
+  {
     name: "Sophia",
     icon: "/images/project-icons/sophia.svg",
     umbrella: "AI",
@@ -298,6 +311,7 @@ const SOCIALS = [
 
 // One line per project for the list; the full blurb opens in the project view.
 const SHORT: Record<string, string> = {
+  Ada: "Personal AI assistant that remembers, works in the background and rewrites itself.",
   Sophia: "Self-hosted AI agent for Discord that plans and runs multi-step tasks.",
   ModernBazaar: "Live prices, charts and trade scoring for the Hypixel SkyBlock bazaar.",
   "ATLAS Onboard Video & SLAM": "Video links, SLAM and person detection for the ATLAS drone.",
@@ -545,7 +559,7 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
 const NOW = [
   ["studying", "MSc Computer Science and Engineering, IST"],
   ["working", "drone software at AeroTec ATLAS"],
-  ["building", "Sophia, an AI agent for Discord"],
+  ["building", "Ada, a personal AI assistant"],
 ];
 
 const SLUGS: Record<string, string> = { "Pixel Party Spots": "spots", "Buckshot Roulette Solver": "buckshot" };
