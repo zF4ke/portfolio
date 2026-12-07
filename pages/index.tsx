@@ -509,6 +509,24 @@ function ProjectTile({ p, onOpen }: { p: Project; onOpen: () => void }) {
   );
 }
 
+/**
+ * Projects not on this page: about 144 counted in December 2026 across GitHub (forks left out),
+ * the local project folders and the archive, big repos counted by their parts, minus the 13 above.
+ */
+const MORE_PROJECTS = 130;
+
+function MoreProjectsTile() {
+  return (
+    <article className="card flex flex-col justify-center rounded-xl border border-dashed border-line bg-surface/30 p-6">
+      <p className="font-jetbrains text-3xl font-600 text-accent-300">{MORE_PROJECTS}+</p>
+      <p className="mt-1 font-600 text-white">more projects</p>
+      <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+        Most are private. Games, bots, mods and tools I&apos;ve been making since I was 10.
+      </p>
+    </article>
+  );
+}
+
 function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -1016,6 +1034,7 @@ const Home = ({ songs, repos }: Props) => {
                 {EXTRA_PROJECTS.map((p) => (
                   <ProjectTile key={p.name} p={p} onOpen={() => setSelected(p)} />
                 ))}
+                <MoreProjectsTile />
               </div>
               {more.length > 0 && (
                 <div className="mt-8 flex flex-wrap items-center gap-2">
